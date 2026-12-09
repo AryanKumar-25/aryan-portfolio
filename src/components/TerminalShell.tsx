@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
+import Blip from './Blip';
 
 interface TerminalLine {
     text: string;
@@ -259,14 +260,8 @@ export default function TerminalShell() {
 
     return (
         <>
-            {/* Trigger Button */}
-            <button
-                className={`terminal-trigger ${isOpen ? 'hide' : ''}`}
-                onClick={() => setIsOpen(true)}
-                id="terminal-open-btn"
-            >
-                <span>&gt;_ SHELL</span>
-            </button>
+            {/* Trigger: Blip mascot (replaces the old ">_ SHELL" button) */}
+            <Blip onOpen={() => setIsOpen(true)} hidden={isOpen} />
 
             {/* Terminal Window */}
             <div className={`terminal-drawer ${isOpen ? 'active' : ''}`} id="terminal-drawer">
