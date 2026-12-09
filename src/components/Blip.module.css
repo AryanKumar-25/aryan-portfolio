@@ -1,0 +1,143 @@
+/* Blip — corner mascot that opens the terminal shell */
+
+.blip {
+    position: fixed;
+    right: 28px;
+    bottom: 18px;
+    z-index: 9998;
+    width: 84px;
+    padding: 0;
+    background: none;
+    border: none;
+    /* horizontal position is set every frame from Blip.tsx */
+    transition: opacity 0.3s ease;
+}
+
+.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sprite {
+    display: block;
+    transform-origin: 50% 100%;
+}
+
+.svg {
+    display: block;
+    width: 84px;
+    height: 88px;
+    overflow: visible;
+}
+
+.shadow {
+    display: block;
+    width: 66px;
+    height: 5px;
+    margin: 0 auto;
+    background: var(--color-navy);
+    opacity: 0.18;
+}
+
+/* ── hover tooltip ─────────────────────────────────────────── */
+.tip {
+    position: absolute;
+    right: 70px;
+    top: 4px;
+    padding: 4px 8px;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--color-navy);
+    background: var(--color-orange);
+    border: 3px solid var(--color-navy);
+    box-shadow: 4px 4px 0 var(--color-navy);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.blip:hover .tip,
+.blip:focus-visible .tip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sleep .tip {
+    display: none;
+}
+
+/* ── moods ─────────────────────────────────────────────────── */
+.idle .sprite { animation: breathe 1.8s steps(6) infinite; }
+.yawn .sprite { animation: breathe 1.8s steps(6) infinite; }
+.wake .sprite { animation: wake 0.45s ease-out 1; }
+.sleep .sprite { animation: snore 3s ease-in-out infinite; }
+/* .walk: legs + sway are driven by the frame loop in Blip.tsx */
+
+@keyframes breathe {
+    50% { transform: scale(1.035, 0.96); }
+}
+
+/* little squish in place when woken or clicked — feet stay on the ground */
+@keyframes wake {
+    30% { transform: scale(1.12, 0.88); }
+    65% { transform: scale(0.95, 1.06); }
+    100% { transform: none; }
+}
+
+@keyframes snore {
+    50% { transform: scale(1.06, 0.93); }
+}
+
+/* ── sleep: Z's + snot bubble ──────────────────────────────── */
+.zz {
+    position: absolute;
+    left: 58px;
+    top: -70px;
+    width: 70px;
+    height: 90px;
+    pointer-events: none;
+}
+
+.z {
+    position: absolute;
+    opacity: 0;
+}
+
+.sleep .z { animation: floatZ 3s infinite; }
+.sleep .z:nth-child(2) { animation-delay: 1s; }
+.sleep .z:nth-child(3) { animation-delay: 2s; }
+
+@keyframes floatZ {
+    0% { opacity: 0; transform: translate(0, 14px) rotate(-10deg); }
+    15% { opacity: 1; }
+    75% { opacity: 1; }
+    100% { opacity: 0; transform: translate(22px, -40px) rotate(12deg); }
+}
+
+.bubble {
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: bubble 3s ease-in-out infinite;
+}
+
+@keyframes bubble {
+    0%, 100% { transform: scale(0.3); }
+    50% { transform: scale(1); }
+}
+
+/* ── small screens ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .blip { right: 16px; bottom: 12px; width: 60px; }
+    .svg { width: 60px; height: 63px; }
+    .shadow { width: 46px; }
+    .zz { left: 40px; top: -60px; }
+    .tip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sprite, .shadow, .bubble { animation: none !important; }
+    .sleep .z { animation-duration: 6s; }
+}
