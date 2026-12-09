@@ -137,7 +137,7 @@
     .tip { display: none; }
 }
 
+/* Reduced motion: Blip still walks, but the breathing/squish effects are calmer */
 @media (prefers-reduced-motion: reduce) {
-    .sprite, .shadow, .bubble { animation: none !important; }
-    .sleep .z { animation-duration: 6s; }
+    .idle .sprite, .yawn .sprite, .sleep .sprite { animation-duration: 4s; }
 }

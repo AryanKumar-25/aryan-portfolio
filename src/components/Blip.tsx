@@ -128,7 +128,6 @@ export default function Blip({ onOpen, hidden = false }: { onOpen: () => void; h
     const idleRef = useRef(0);
     const graceRef = useRef(0);
     const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
-    const reducedMotion = useRef(false);
 
     // walking engine state
     const walk = useRef({ x: 0, target: 0, facing: -1, phase: 0, onArrive: null as null | (() => void) });
@@ -159,7 +158,6 @@ export default function Blip({ onOpen, hidden = false }: { onOpen: () => void; h
 
     // walk somewhere to the left, look around, then walk back
     const stroll = useCallback(() => {
-        if (reducedMotion.current) return;
         clearTimers();
         const maxDist = Math.max(60, window.innerWidth - 160);
         const dest = -Math.min(maxDist, 90 + Math.round(Math.random() * 170));
@@ -189,10 +187,10 @@ export default function Blip({ onOpen, hidden = false }: { onOpen: () => void; h
         later(() => moodRef.current === "wake" && go("idle"), 460);
     }, [clearTimers, go, later]);
 
-    // reduced motion + cleanup
+    // cleanup
     useEffect(() => {
-        reducedMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        return () => timers.current.forEach(clearTimeout);
+        const t = timers;
+        return () => t.current.forEach(clearTimeout);
     }, []);
 
     // frame loop: position, legs, body sway, facing direction
